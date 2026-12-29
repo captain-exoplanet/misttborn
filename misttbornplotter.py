@@ -1013,7 +1013,7 @@ for k in range (0,nplanets):
             inc=np.arccos(samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]/aors*(1.0+np.sqrt(ecc)*samples[:,[i for i, s in enumerate(inposindex) if sstr in s]])/(1.0-ecc**2))*180./np.pi
         else:
             inc=np.arccos(samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]/aors*(1.0+ecc*np.sin(omega*np.pi/180.))/(1.0-ecc**2))*180./np.pi
-        dur=samples[:,[i for i, s in enumerate(inposindex) if pstr in s]]/np.pi*1./aors*np.sqrt(1.0-ecc**2)/(1.0+ecc*np.cos(omega*np.pi/180.))*np.sqrt((1.0+samples[:,[i for i, s in enumerate(inposindex) if rstr in s]])**2-samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]**2)
+        dur=samples[:,[i for i, s in enumerate(inposindex) if pstr in s]]/np.pi*1./aors*np.sqrt(1.0-ecc**2)/(1.0+ecc*np.sin(omega*np.pi/180.))*np.sqrt((1.0+samples[:,[i for i, s in enumerate(inposindex) if rstr in s]])**2-samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]**2)
         v=np.nanpercentile(aors, [16, 50, 84])
         temp=[v[1], v[2]-v[1], v[1]-v[0]]
         f.write('$a/R_{\star}$ & '+schar1+parstring(temp)+schar2+' \\\ \n')
@@ -1032,13 +1032,13 @@ for k in range (0,nplanets):
 
             
         if any('ecsinw' in s for s in inposindex):
-            cstr='eccosw'+str(k+1)
-            dur=samples[:,[i for i, s in enumerate(inposindex) if pstr in s]]/np.pi*np.arcsin(np.sqrt(((1.0+samples[:,[i for i, s in enumerate(inposindex) if rstr in s]])**2-samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]**2)/(samples[:,[i for i, s in enumerate(inposindex) if astr in s]]**2-samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]**2)))*(1.0+samples[:,[i for i, s in enumerate(inposindex) if cstr in s]])/np.sqrt(1.0-ecc**2) #empirically ignore e for the moment....... BLEH
+            sstr='ecsinw'+str(k+1)
+            dur=samples[:,[i for i, s in enumerate(inposindex) if pstr in s]]/np.pi*np.arcsin(np.sqrt(((1.0+samples[:,[i for i, s in enumerate(inposindex) if rstr in s]])**2-samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]**2)/(samples[:,[i for i, s in enumerate(inposindex) if astr in s]]**2-samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]**2)))*np.sqrt(1.0-ecc**2)/(1.0+samples[:,[i for i, s in enumerate(inposindex) if sstr in s]])
         elif any('sesinw' in s for s in inposindex):
-            cstr='secosw'+str(k+1)
-            dur=samples[:,[i for i, s in enumerate(inposindex) if pstr in s]]/np.pi*np.arcsin(np.sqrt(((1.0+samples[:,[i for i, s in enumerate(inposindex) if rstr in s]])**2-samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]**2)/(samples[:,[i for i, s in enumerate(inposindex) if astr in s]]**2-samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]**2)))*(1.0+np.sqrt(ecc)*samples[:,[i for i, s in enumerate(inposindex) if cstr in s]])/np.sqrt(1.0-ecc**2)
+            sstr='sesinw'+str(k+1)
+            dur=samples[:,[i for i, s in enumerate(inposindex) if pstr in s]]/np.pi*np.arcsin(np.sqrt(((1.0+samples[:,[i for i, s in enumerate(inposindex) if rstr in s]])**2-samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]**2)/(samples[:,[i for i, s in enumerate(inposindex) if astr in s]]**2-samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]**2)))*np.sqrt(1.0-ecc**2)/(1.0+np.sqrt(ecc)*samples[:,[i for i, s in enumerate(inposindex) if sstr in s]])
         else:
-            dur=samples[:,[i for i, s in enumerate(inposindex) if pstr in s]]/np.pi*np.arcsin(np.sqrt(((1.0+samples[:,[i for i, s in enumerate(inposindex) if rstr in s]])**2-samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]**2)/(samples[:,[i for i, s in enumerate(inposindex) if astr in s]]**2-samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]**2)))*(1.0+ecc*np.cos(omega*np.pi/180.))/np.sqrt(1.0-ecc**2)
+            dur=samples[:,[i for i, s in enumerate(inposindex) if pstr in s]]/np.pi*np.arcsin(np.sqrt(((1.0+samples[:,[i for i, s in enumerate(inposindex) if rstr in s]])**2-samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]**2)/(samples[:,[i for i, s in enumerate(inposindex) if astr in s]]**2-samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]**2)))*np.sqrt(1.0-ecc**2)/(1.0+ecc*np.sin(omega*np.pi/180.))
         
         rhostar=(samples[:,[i for i, s in enumerate(inposindex) if astr in s]]/215.)**3./(samples[:,[i for i, s in enumerate(inposindex) if pstr in s]]/365.25)**2./((1.+ecc*np.sin(omega*np.pi/180.))/np.sqrt(1.-ecc**2))**3.
         v=np.nanpercentile(rhostar, [16, 50, 84])
@@ -1403,7 +1403,7 @@ if args.photometry or args.tomography:
         inc=np.arccos(cosi)*180./np.pi
     
     if not args.binary:
-        dur=theta[[i for i, s in enumerate(inposindex) if 'Per' in s]]/np.pi*1./aors*np.sqrt(1.0-ecc**2)/(1.0+ecc*np.cos(omega*np.pi/180.))*np.sqrt((1.0+theta[[i for i, s in enumerate(inposindex) if 'rprs' in s]])**2-theta[[i for i, s in enumerate(inposindex) if 'bpar' in s]]**2)
+        dur=theta[[i for i, s in enumerate(inposindex) if 'Per' in s]]/np.pi*1./aors*np.sqrt(1.0-ecc**2)/(1.0+ecc*np.sin(omega*np.pi/180.))*np.sqrt((1.0+theta[[i for i, s in enumerate(inposindex) if 'rprs' in s]])**2-theta[[i for i, s in enumerate(inposindex) if 'bpar' in s]]**2)
     else:
         dur=np.array([4.0])
 
