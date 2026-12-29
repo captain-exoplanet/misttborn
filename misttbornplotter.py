@@ -972,7 +972,7 @@ for k in range (0,nplanets):
             news=news=np.where(samples[:,[i for i, s in enumerate(inposindex) if estr1 in s]] < 0.)
             omega[news]=2.*np.pi-omega[news]
             if any(not np.isfinite(t) for t in omega):
-                bads=np.where(np.isfinite(omega) == True)
+                bads=np.where(np.isfinite(omega) == False)
                 omega[bads]=np.pi/2.0
                 temp=samples[:,[i for i, s in enumerate(inposindex) if estr1 in s]]
                 ecc[bads]=temp[bads]**2
@@ -990,7 +990,7 @@ for k in range (0,nplanets):
             news=np.where(samples[:,[i for i, s in enumerate(inposindex) if estr1 in s]] < 0.)
             omega[news]=2.*np.pi-omega[news]
             if any(not np.isfinite(t) for t in omega):
-                bads=np.where(np.isfinite(omega) == True)
+                bads=np.where(np.isfinite(omega) == False)
                 omega[bads]=np.pi/2.0
                 temp=samples[:,[i for i, s in enumerate(inposindex) if estr1 in s]]
                 ecc[bads]=temp[bads]
@@ -1321,7 +1321,7 @@ if any('sinw' in s for s in inposindex) or any('ecc' in s for s in inposindex):
         ecc=theta[[i for i, s in enumerate(inposindex) if 'sesinw' in s]]**2+theta[[i for i, s in enumerate(inposindex) if 'secosw' in s]]**2
         omega=np.arccos(theta[[i for i, s in enumerate(inposindex) if 'secosw' in s]]/np.sqrt(ecc))
         if any(not np.isfinite(t) for t in omega):
-            bads=np.where(np.isfinite(omega) == True)
+            bads=np.where(np.isfinite(omega) == False)
             omega[bads]=np.pi/2.0
             temp=theta[[i for i, s in enumerate(inposindex) if 'sesinw' in s]]
             ecc[bads]=temp[bads]**2
@@ -1336,7 +1336,7 @@ if any('sinw' in s for s in inposindex) or any('ecc' in s for s in inposindex):
         news=np.where(theta[[i for i, s in enumerate(inposindex) if 'ecsinw' in s]] < 0.)
         omega[news]=2.*np.pi-omega[news]
         if any(not np.isfinite(t) for t in omega):
-            bads=np.where(np.isfinite(omega) == True)
+            bads=np.where(np.isfinite(omega) == False)
             omega[bads]=np.pi/2.0
             temp=theta[[i for i, s in enumerate(inposindex) if 'ecsinw' in s]]
             ecc[bads]=temp[bads]
@@ -1787,7 +1787,7 @@ if args.rvs:
                 ecc1=samples[rands[j],[i for i, s in enumerate(inposindex) if 'sesinw' in s]]**2+samples[rands[j],[i for i, s in enumerate(inposindex) if 'secosw' in s]]**2
                 omega1=np.arccos(samples[rands[j],[i for i, s in enumerate(inposindex) if 'secosw' in s]]/np.sqrt(ecc1))
                 if any(not np.isfinite(t) for t in omega1):
-                    bads=np.where(np.isfinite(omega1) == True)
+                    bads=np.where(np.isfinite(omega1) == False)
                     omega1[bads]=np.pi/2.0
                     temp=samples[rands[j],[i for i, s in enumerate(inposindex) if 'sesinw' in s]]
                     ecc1[bads]=temp[bads]**2
@@ -1800,7 +1800,7 @@ if args.rvs:
                 ecc1=np.sqrt(samples[rands[j],[i for i, s in enumerate(inposindex) if 'ecsinw' in s]]**2+samples[rands[j],[i for i, s in enumerate(inposindex) if 'eccosw' in s]]**2)
                 omega1=np.arccos(samples[rands[j],[i for i, s in enumerate(inposindex) if 'eccosw' in s]]/ecc1)
                 if any(not np.isfinite(t) for t in omega1):
-                    bads=np.where(np.isfinite(omega1) == True)
+                    bads=np.where(np.isfinite(omega1) == False)
                     omega1[bads]=np.pi/2.0
                     temp=samples[rands[j],[i for i, s in enumerate(inposindex) if 'ecsinw' in s]]
                     ecc1[bads]=temp[bads]
