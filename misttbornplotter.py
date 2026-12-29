@@ -1004,7 +1004,7 @@ for k in range (0,nplanets):
             
 
     if any('rhostar' in s for s in inposindex) and any('bpar' in s for s in inposindex) and (args.photometry or args.tomography):
-        aors=215.*samples[:,[i for i, s in enumerate(inposindex) if 'rhostar' in s]]**(1./3.)*(samples[:,[i for i, s in enumerate(inposindex) if pstr in s]]/365.25)**(2./3.)*((1.+ecc*np.sin(omega*np.pi/180.))/np.sqrt(1.-ecc**2))
+        aors=215.*samples[:,[i for i, s in enumerate(inposindex) if 'rhostar' in s]]**(1./3.)*(samples[:,[i for i, s in enumerate(inposindex) if pstr in s]]/365.25)**(2./3.)
         if any('ecsinw' in s for s in inposindex):
             sstr='ecsinw'+str(k+1)
             inc=np.arccos(samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]/aors*(1.0+samples[:,[i for i, s in enumerate(inposindex) if sstr in s]])/(1.0-ecc**2))*180./np.pi
@@ -1040,7 +1040,7 @@ for k in range (0,nplanets):
         else:
             dur=samples[:,[i for i, s in enumerate(inposindex) if pstr in s]]/np.pi*np.arcsin(np.sqrt(((1.0+samples[:,[i for i, s in enumerate(inposindex) if rstr in s]])**2-samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]**2)/(samples[:,[i for i, s in enumerate(inposindex) if astr in s]]**2-samples[:,[i for i, s in enumerate(inposindex) if bstr in s]]**2)))*(1.0+ecc*np.cos(omega*np.pi/180.))/np.sqrt(1.0-ecc**2)
         
-        rhostar=(samples[:,[i for i, s in enumerate(inposindex) if astr in s]]/215.)**3./(samples[:,[i for i, s in enumerate(inposindex) if pstr in s]]/365.25)**2./((1.+ecc*np.sin(omega*np.pi/180.))/np.sqrt(1.-ecc**2))**3.
+        rhostar=(samples[:,[i for i, s in enumerate(inposindex) if astr in s]]/215.)**3./(samples[:,[i for i, s in enumerate(inposindex) if pstr in s]]/365.25)**2.
         v=np.nanpercentile(rhostar, [16, 50, 84])
         temp=[v[1], v[2]-v[1], v[1]-v[0]]
         f.write('$\\rho_{\star}$ ($\\rho_{\odot}$) & '+schar1+parstring(temp)+schar2+' \\\ \n')
@@ -1388,7 +1388,7 @@ def jktwrangler(struc):
 
 if args.photometry or args.tomography:
     if any('rhostar' in s for s in inposindex) and any('bpar' in s for s in inposindex):
-        aors=215.*parstruc['rhostar']**(1./3.)*(theta[[i for i, s in enumerate(inposindex) if 'Per' in s]]/365.25)**(2./3.)*((1.+ecc*np.sin(omega*np.pi/180.))/np.sqrt(1.-ecc**2))
+        aors=215.*parstruc['rhostar']**(1./3.)*(theta[[i for i, s in enumerate(inposindex) if 'Per' in s]]/365.25)**(2./3.)
         cosi=theta[[i for i, s in enumerate(inposindex) if 'bpar' in s]]/aors*(1.0+ecc*np.sin(omega*np.pi/180.))/(1.0-ecc**2)
         inc=np.arccos(cosi)*180./np.pi
     if any('aors' in s for s in inposindex) and any('bpar' in s for s in inposindex):

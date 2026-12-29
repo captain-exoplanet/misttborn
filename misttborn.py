@@ -735,7 +735,7 @@ def lnlike(theta, parstruc, data, nplanets, inposindex, instruc, args):
 
     if args.photometry or args.tomography:
         if any('rhostar' in s for s in inposindex) and any('bpar' in s for s in inposindex):
-            aors=215.*parstruc['rhostar']**(1./3.)*(theta[[i for i, s in enumerate(inposindex) if 'Per' in s]]/365.25)**(2./3.)*((1.+ecc*np.sin(omega*np.pi/180.))/np.sqrt(1.-ecc**2))
+            aors=215.*parstruc['rhostar']**(1./3.)*(theta[[i for i, s in enumerate(inposindex) if 'Per' in s]]/365.25)**(2./3.)
             cosi=theta[[i for i, s in enumerate(inposindex) if 'bpar' in s]]/aors*(1.0+ecc*np.sin(omega*np.pi/180.))/(1.0-ecc**2)
             inc=np.arccos(cosi)*180./np.pi
         if any('aors' in s for s in inposindex) and any('bpar' in s for s in inposindex):
