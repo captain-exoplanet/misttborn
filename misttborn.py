@@ -705,7 +705,7 @@ def lnlike(theta, parstruc, data, nplanets, inposindex, instruc, args):
             news=np.where(theta[[i for i, s in enumerate(inposindex) if 'sesinw' in s]] < 0.)
             omega[news]=2.*np.pi-omega[news]
             if any(not np.isfinite(t) for t in omega):
-                bads=np.where(np.isfinite(omega) == True)
+                bads=np.where(np.isfinite(omega) == False)
                 omega[bads]=np.pi/2.0
                 temp=theta[[i for i, s in enumerate(inposindex) if 'sesinw' in s]]
                 ecc[bads]=temp[bads]**2
@@ -719,7 +719,7 @@ def lnlike(theta, parstruc, data, nplanets, inposindex, instruc, args):
             news=np.where(theta[[i for i, s in enumerate(inposindex) if 'ecsinw' in s]] < 0.)
             omega[news]=2.*np.pi-omega[news]
             if any(not np.isfinite(t) for t in omega):
-                bads=np.where(np.isfinite(omega) == True)
+                bads=np.where(np.isfinite(omega) == False)
                 omega[bads]=np.pi/2.0
                 temp=theta[[i for i, s in enumerate(inposindex) if 'ecsinw' in s]]
                 ecc[bads]=temp[bads]
@@ -1387,7 +1387,7 @@ def lnprior(parstruc, priorstruc, instruc, theta, inposindex):
             news=np.where(theta[[i for i, s in enumerate(inposindex) if 'sesinw' in s]] < 0.)
             omega[news]=2.*np.pi-omega[news]
             if any(not np.isfinite(t) for t in omega):
-                bads=np.where(np.isfinite(omega) == True)
+                bads=np.where(np.isfinite(omega) == False)
                 omega[bads]=np.pi/2.0
                 temp=theta[[i for i, s in enumerate(inposindex) if 'sesinw' in s]]
                 ecc[bads]=temp[bads]**2
@@ -1401,7 +1401,7 @@ def lnprior(parstruc, priorstruc, instruc, theta, inposindex):
             news=np.where(theta[[i for i, s in enumerate(inposindex) if 'ecsinw' in s]] < 0.)
             omega[news]=2.*np.pi-omega[news]
             if any(not np.isfinite(t) for t in omega):
-                bads=np.where(np.isfinite(omega) == True)
+                bads=np.where(np.isfinite(omega) == False)
                 omega[bads]=np.pi/2.0
                 temp=theta[[i for i, s in enumerate(inposindex) if 'ecsinw' in s]]
                 ecc[bads]=temp[bads]
